@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحتي الدراسية - مركز تعلمك الشخصي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #5c6bc0;
+            --secondary-color: #7986cb;
+            --accent-color: #ff7043;
+            --text-color: #37474f;
+            --light-bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --border-color: #e0e6ed;
+            --success-color: #66bb6a;
+            --warning-color: #ffa726;
+            --danger-color: #ef5350;
+            --sticker-size: 40px;
+            --header-bg: var(--primary-color);
+            --card-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+            --input-bg: #ffffff;
+            --input-border: var(--border-color);
+            --empty-state-color: #78909c;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #7986cb;
+            --secondary-color: #5c6bc0;
+            --accent-color: #ff8a65;
+            --text-color: #eceff1;
+            --light-bg: #263238;
+            --card-bg: #37474f;
+            --border-color: #455a64;
+            --success-color: #81c784;
+            --warning-color: #ffb74d;
+            --danger-color: #e57373;
+            --header-bg: #37474f;
+            --card-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            --hover-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+            --input-bg: #455a64;
+            --input-border: #546e7a;
+            --empty-state-color: #90a4ae;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(92, 107, 192, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 112, 67, 0.05) 0%, transparent 50%);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -30px;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-left: 10px;
+        }
+
+        .logo-sticker {
+            font-size: var(--sticker-size);
+            margin-left: 10px;
+            color: #ffd54f;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a i {
+            margin-left: 5px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(92, 107, 192, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-left: 10px;
+        }
+
+        .card-sticker {
+            font-size: var(--sticker-size);
+            margin-left: 10px;
+            color: var(--accent-color);
+        }
+
+        .card-icon {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        .todo-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(92, 107, 192, 0.03);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .todo-item:hover {
+            background-color: rgba(92, 107, 192, 0.08);
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .todo-checkbox {
+            margin-left: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .todo-text {
+            flex-grow: 1;
+            font-size: 16px;
+        }
+
+        .todo-date {
+            font-size: 12px;
+            color: #78909c;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        .todo-delete {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .todo-delete:hover {
+            transform: scale(1.2);
+        }
+
+        .add-todo-form {
+            display: flex;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .add-todo-input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 0 10px 10px 0;
+            outline: none;
+            font-size: 16px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .add-todo-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .add-todo-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px 0 0 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .add-todo-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .add-todo-btn i {
+            margin-left: 5px;
+        }
+
+        .calendar {
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .calendar-nav:hover {
+            background-color: rgba(92, 107, 192, 0.1);
+        }
+
+        .calendar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px 0;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .calendar-day:hover {
+            background-color: rgba(92, 107, 192, 0.1);
+        }
+
+        .calendar-day.today {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .calendar-day.other-month {
+            color: #cfd8dc;
+        }
+
+        .calendar-day.has-event::after {
+            content: "";
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .video-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .video-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(255, 112, 67, 0.03);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .video-item:hover {
+            background-color: rgba(255, 112, 67, 0.08);
+        }
+
+        .video-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .video-thumbnail {
+            width: 80px;
+            height: 50px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .video-info {
+            flex-grow: 1;
+        }
+
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .video-channel {
+            font-size: 14px;
+            color: #78909c;
+        }
+
+        .video-delete {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .video-delete:hover {
+            transform: scale(1.2);
+        }
+
+        .add-video-form {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .add-video-input {
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            margin-bottom: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .add-video-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .add-video-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-video-btn:hover {
+            background-color: #ff5722;
+        }
+
+        .add-video-btn i {
+            margin-left: 5px;
+        }
+
+        .ideas-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .idea-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(102, 187, 106, 0.03);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .idea-item:hover {
+            background-color: rgba(102, 187, 106, 0.08);
+        }
+
+        .idea-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .idea-text {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .idea-date {
+            font-size: 12px;
+            color: #78909c;
+        }
+
+        .idea-delete {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .idea-delete:hover {
+            transform: scale(1.2);
+        }
+
+        .add-idea-form {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .add-idea-textarea {
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 80px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            margin-bottom: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .add-idea-textarea:focus {
+            border-color: var(--success-color);
+        }
+
+        .add-idea-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-idea-btn:hover {
+            background-color: #4caf50;
+        }
+
+        .add-idea-btn i {
+            margin-left: 5px;
+        }
+
+        .student-corner {
+            grid-column: span 2;
+        }
+
+        .corner-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        .corner-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-left: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .corner-tab:hover {
+            color: var(--primary-color);
+        }
+
+        .corner-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .corner-tab i {
+            margin-left: 8px;
+        }
+
+        .corner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .corner-panel {
+            display: none;
+        }
+
+        .corner-panel.active {
+            display: block;
+        }
+
+        /* Quiz Form Styles */
+        .quiz-builder {
+            background-color: rgba(92, 107, 192, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-name-group {
+            margin-bottom: 20px;
+        }
+
+        .quiz-questions-container {
+            margin-bottom: 20px;
+        }
+
+        .question-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-number {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .remove-question {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .remove-question:hover {
+            transform: scale(1.2);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .option-input {
+            flex-grow: 1;
+            margin-left: 10px;
+        }
+
+        .add-option-btn, .remove-option-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-option-btn:hover, .remove-option-btn:hover {
+            background-color: rgba(92, 107, 192, 0.1);
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .add-question-btn, .save-quiz-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-question-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .add-question-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .save-quiz-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .save-quiz-btn:hover {
+            background-color: #4caf50;
+        }
+
+        .add-question-btn i, .save-quiz-btn i {
+            margin-left: 5px;
+        }
+
+        /* Quiz List Styles */
+        .quiz-list-container {
+            margin-top: 20px;
+        }
+
+        .quiz-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-list-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .quiz-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .quiz-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .quiz-card-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .quiz-card-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .quiz-card-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-card-btn:hover {
+            background-color: rgba(92, 107, 192, 0.1);
+        }
+
+        .quiz-card-btn.delete:hover {
+            color: var(--danger-color);
+        }
+
+        .quiz-card-info {
+            font-size: 14px;
+            color: #78909c;
+            margin-bottom: 10px;
+        }
+
+        .quiz-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .take-quiz-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .take-quiz-btn:hover {
+            background-color: #ff5722;
+        }
+
+        /* Quiz Taking Styles */
+        .quiz-taking {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-taking-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-taking-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .quiz-taking-info {
+            color: #78909c;
+            font-size: 14px;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: rgba(92, 107, 192, 0.03);
+            border-radius: 10px;
+        }
+
+        .quiz-question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(92, 107, 192, 0.05);
+        }
+
+        .quiz-option input {
+            margin-left: 10px;
+        }
+
+        .quiz-option.correct {
+            background-color: rgba(102, 187, 106, 0.1);
+            border-color: var(--success-color);
+        }
+
+        .quiz-option.incorrect {
+            background-color: rgba(239, 83, 80, 0.1);
+            border-color: var(--danger-color);
+        }
+
+        .quiz-actions-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .quiz-progress {
+            font-size: 14px;
+            color: #78909c;
+        }
+
+        .quiz-nav-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+        }
+
+        .quiz-nav-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .quiz-nav-btn:disabled {
+            background-color: #cfd8dc;
+            cursor: not-allowed;
+        }
+
+        .submit-quiz-btn {
+            background-color: var(--success-color);
+        }
+
+        .submit-quiz-btn:hover {
+            background-color: #4caf50;
+        }
+
+        /* Quiz Results Styles */
+        .quiz-results {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .quiz-results-header {
+            margin-bottom: 20px;
+        }
+
+        .quiz-results-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .quiz-score {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .quiz-score.perfect {
+            color: var(--success-color);
+        }
+
+        .quiz-score.good {
+            color: var(--warning-color);
+        }
+
+        .quiz-score.poor {
+            color: var(--danger-color);
+        }
+
+        .quiz-results-details {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(92, 107, 192, 0.03);
+            border-radius: 10px;
+        }
+
+        .results-stat {
+            text-align: center;
+        }
+
+        .results-stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .results-stat-label {
+            font-size: 14px;
+            color: #78909c;
+        }
+
+        .quiz-results-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .retry-quiz-btn, .back-to-quizzes-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+        }
+
+        .retry-quiz-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .retry-quiz-btn:hover {
+            background-color: #ff5722;
+        }
+
+        .back-to-quizzes-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .back-to-quizzes-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Summary Form Styles */
+        .summary-form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            background-color: rgba(255, 112, 67, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .summary-form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .summary-form-group {
+            flex: 1;
+        }
+
+        .file-upload-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .file-upload-item {
+            flex: 1;
+        }
+
+        .file-upload-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .file-upload-input {
+            display: none;
+        }
+
+        .file-upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+
+        .file-upload-btn:hover {
+            background-color: rgba(92, 107, 192, 0.05);
+            border-color: var(--primary-color);
+        }
+
+        .file-upload-btn i {
+            margin-left: 8px;
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .file-preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--input-bg);
+        }
+
+        .file-preview-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .file-preview-pdf {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--danger-color);
+            font-size: 24px;
+        }
+
+        .file-preview-pdf i {
+            margin-bottom: 5px;
+        }
+
+        .file-preview-pdf span {
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .file-remove {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .file-remove:hover {
+            transform: scale(1.1);
+        }
+
+        .add-summary-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .add-summary-btn:hover {
+            background-color: #ff5722;
+        }
+
+        .add-summary-btn i {
+            margin-left: 5px;
+        }
+
+        /* Summary Display Styles */
+        .summary-display {
+            margin-top: 20px;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .summary-table th, .summary-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-table th {
+            background-color: rgba(92, 107, 192, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .summary-table tr:hover {
+            background-color: rgba(92, 107, 192, 0.03);
+        }
+
+        .summary-files {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .summary-file {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .summary-file img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .summary-file.pdf {
+            background-color: var(--danger-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .summary-delete {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .summary-delete:hover {
+            transform: scale(1.2);
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        .sticker-decoration {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .sticker-1 {
+            top: 10px;
+            left: 10px;
+            transform: rotate(-15deg);
+            color: var(--accent-color);
+        }
+
+        .sticker-2 {
+            bottom: 10px;
+            right: 10px;
+            transform: rotate(15deg);
+            color: var(--success-color);
+        }
+
+        .sticker-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(5deg);
+            color: var(--primary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--empty-state-color);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--border-color);
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--hover-shadow);
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--danger-color);
+        }
+
+        .modal-body {
+            margin-top: 30px;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .modal-pdf {
+            width: 100%;
+            height: 70vh;
+            border: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-corner {
+                grid-column: span 1;
+            }
+            
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .file-upload-group {
+                flex-direction: column;
+            }
+            
+            .summary-form-row {
+                flex-direction: column;
+            }
+            
+            .quiz-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-results-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>مساحتي الدراسية</span>
+                <i class="fas fa-star logo-sticker"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#"><i class="fas fa-tasks"></i> المهام</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> التقويم</a></li>
+                    <li><a href="#"><i class="fas fa-play-circle"></i> الفيديوهات</a></li>
+                    <li><a href="#"><i class="fas fa-lightbulb"></i> الأفكار</a></li>
+                    <li><a href="#"><i class="fas fa-user-graduate"></i> الطالب</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- بطاقة المهام -->
+            <div class="card">
+                <div class="sticker-decoration sticker-1">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-tasks"></i>
+                        قائمة المهام
+                        <i class="fas fa-check-circle card-sticker"></i>
+                    </h2>
+                    <span class="card-icon"><i class="fas fa-clipboard-list"></i></span>
+                </div>
+                <ul class="todo-list" id="todo-list">
+                    <!-- سيتم إضافة المهام هنا -->
+                </ul>
+                <div class="add-todo-form">
+                    <input type="text" class="add-todo-input" id="todo-input" placeholder="أضف مهمة جديدة...">
+                    <button class="add-todo-btn" id="add-todo-btn">
+                        <i class="fas fa-plus"></i>
+                        إضافة
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة التقويم -->
+            <div class="card">
+                <div class="sticker-decoration sticker-2">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        التقويم الشهري
+                        <i class="fas fa-calendar-check card-sticker"></i>
+                    </h2>
+                    <span class="card-icon"><i class="fas fa-calendar"></i></span>
+                </div>
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prev-month">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <h3 class="calendar-title" id="calendar-title">شهر الحالي</h3>
+                        <button class="calendar-nav" id="next-month">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- سيتم إضافة أيام التقويم هنا -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة فيديوهات يوتيوب -->
+            <div class="card">
+                <div class="sticker-decoration sticker-3">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-play-circle"></i>
+                        فيديوهات للمشاهدة
+                        <i class="fas fa-film card-sticker"></i>
+                    </h2>
+                    <span class="card-icon"><i class="fas fa-video"></i></span>
+                </div>
+                <ul class="video-list" id="video-list">
+                    <!-- سيتم إضافة الفيديوهات هنا -->
+                </ul>
+                <div class="add-video-form">
+                    <input type="text" class="add-video-input" id="video-title-input" placeholder="عنوان الفيديو...">
+                    <input type="text" class="add-video-input" id="video-channel-input" placeholder="اسم القناة...">
+                    <button class="add-video-btn" id="add-video-btn">
+                        <i class="fas fa-plus"></i>
+                        إضافة فيديو
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة أفكار تمرين -->
+            <div class="card">
+                <div class="sticker-decoration sticker-1">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-lightbulb"></i>
+                        زاوية أفكار تمرين
+                        <i class="fas fa-brain card-sticker"></i>
+                    </h2>
+                    <span class="card-icon"><i class="fas fa-brain"></i></span>
+                </div>
+                <ul class="ideas-list" id="ideas-list">
+                    <!-- سيتم إضافة الأفكار هنا -->
+                </ul>
+                <div class="add-idea-form">
+                    <textarea class="add-idea-textarea" id="idea-input" placeholder="أضف فكرة تمرين جديدة..."></textarea>
+                    <button class="add-idea-btn" id="add-idea-btn">
+                        <i class="fas fa-plus"></i>
+                        إضافة فكرة
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة زاوية الطالب -->
+            <div class="card student-corner">
+                <div class="sticker-decoration sticker-2">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-user-graduate"></i>
+                        زاوية الطالب
+                        <i class="fas fa-medal card-sticker"></i>
+                    </h2>
+                    <span class="card-icon"><i class="fas fa-graduation-cap"></i></span>
+                </div>
+                <div class="corner-tabs">
+                    <button class="corner-tab active" data-tab="quiz">
+                        <i class="fas fa-question-circle"></i>
+                        إنشاء اختبار
+                    </button>
+                    <button class="corner-tab" data-tab="summary">
+                        <i class="fas fa-chart-bar"></i>
+                        ملخصاتي
+                    </button>
+                </div>
+                <div class="corner-content">
+                    <!-- لوحة إنشاء الاختبار -->
+                    <div class="corner-panel active" id="quiz-panel">
+                        <!-- إنشاء اختبار جديد -->
+                        <div class="quiz-builder" id="quiz-builder">
+                            <div class="quiz-name-group">
+                                <label class="form-label">اسم الاختبار</label>
+                                <input type="text" class="form-input" id="quiz-name" placeholder="أدخل اسم الاختبار...">
+                            </div>
+                            <div class="quiz-questions-container" id="quiz-questions-container">
+                                <!-- سيتم إضافة الأسئلة هنا -->
+                            </div>
+                            <div class="quiz-actions">
+                                <button class="add-question-btn" id="add-question-btn">
+                                    <i class="fas fa-plus"></i>
+                                    إضافة سؤال
+                                </button>
+                                <button class="save-quiz-btn" id="save-quiz-btn">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الاختبار
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- قائمة الاختبارات المحفوظة -->
+                        <div class="quiz-list-container" id="quiz-list-container">
+                            <div class="quiz-list-header">
+                                <h3 class="quiz-list-title">اختباراتي المحفوظة</h3>
+                            </div>
+                            <div class="quiz-grid" id="quiz-grid">
+                                <!-- سيتم إضافة الاختبارات هنا -->
+                            </div>
+                        </div>
+
+                        <!-- عرض الاختبار -->
+                        <div class="quiz-taking" id="quiz-taking" style="display: none;">
+                            <!-- سيتم عرض الاختبار هنا -->
+                        </div>
+
+                        <!-- نتائج الاختبار -->
+                        <div class="quiz-results" id="quiz-results" style="display: none;">
+                            <!-- سيتم عرض النتائج هنا -->
+                        </div>
+                    </div>
+
+                    <!-- لوحة الملخصات -->
+                    <div class="corner-panel" id="summary-panel">
+                        <div class="summary-form">
+                            <div class="summary-form-row">
+                                <div class="summary-form-group">
+                                    <label class="form-label">المادة</label>
+                                    <input type="text" class="form-input" id="summary-subject" placeholder="مثال: الرياضيات">
+                                </div>
+                                <div class="summary-form-group">
+                                    <label class="form-label">الدرجة</label>
+                                    <input type="number" class="form-input" id="summary-grade" placeholder="مثال: 85" min="0" max="100">
+                                </div>
+                            </div>
+                            <div class="file-upload-group">
+                                <div class="file-upload-item">
+                                    <label class="file-upload-label">رفع صور</label>
+                                    <input type="file" class="file-upload-input" id="image-upload" accept="image/*" multiple>
+                                    <label for="image-upload" class="file-upload-btn">
+                                        <i class="fas fa-image"></i>
+                                        اختر صور
+                                    </label>
+                                </div>
+                                <div class="file-upload-item">
+                                    <label class="file-upload-label">رفع PDF</label>
+                                    <input type="file" class="file-upload-input" id="pdf-upload" accept=".pdf" multiple>
+                                    <label for="pdf-upload" class="file-upload-btn">
+                                        <i class="fas fa-file-pdf"></i>
+                                        اختر ملفات PDF
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="file-preview" id="file-preview">
+                                <!-- سيتم عرض الملفات المرفوعة هنا -->
+                            </div>
+                            <button class="add-summary-btn" id="add-summary-btn">
+                                <i class="fas fa-plus"></i>
+                                إضافة ملخص
+                            </button>
+                        </div>
+                        <div class="summary-display">
+                            <table class="summary-table" id="summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>المادة</th>
+                                        <th>الدرجة</th>
+                                        <th>الملفات</th>
+                                        <th>إجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="summary-tbody">
+                                    <!-- سيتم إضافة الملخصات هنا -->
+                                </tbody>
+                            </table>
+                            <div class="chart-container">
+                                <canvas id="summary-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لعرض الملفات -->
+    <div id="file-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body" id="modal-body">
+                <!-- سيتم عرض الملف هنا -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        let videos = JSON.parse(localStorage.getItem('videos')) || [];
+        let ideas = JSON.parse(localStorage.getItem('ideas')) || [];
+        let quizzes = JSON.parse(localStorage.getItem('quizzes')) || [];
+        let summaries = JSON.parse(localStorage.getItem('summaries')) || [];
+        let currentDate = new Date();
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+        let uploadedFiles = [];
+        let currentQuiz = null;
+        let currentQuizIndex = 0;
+        let userAnswers = [];
+
+        // عناصر DOM
+        const todoList = document.getElementById('todo-list');
+        const todoInput = document.getElementById('todo-input');
+        const addTodoBtn = document.getElementById('add-todo-btn');
+        const calendarGrid = document.getElementById('calendar-grid');
+        const calendarTitle = document.getElementById('calendar-title');
+        const prevMonthBtn = document.getElementById('prev-month');
+        const nextMonthBtn = document.getElementById('next-month');
+        const videoList = document.getElementById('video-list');
+        const videoTitleInput = document.getElementById('video-title-input');
+        const videoChannelInput = document.getElementById('video-channel-input');
+        const addVideoBtn = document.getElementById('add-video-btn');
+        const ideasList = document.getElementById('ideas-list');
+        const ideaInput = document.getElementById('idea-input');
+        const addIdeaBtn = document.getElementById('add-idea-btn');
+        const cornerTabs = document.querySelectorAll('.corner-tab');
+        const cornerPanels = document.querySelectorAll('.corner-panel');
+        const themeToggle = document.getElementById('theme-toggle');
+        const imageUpload = document.getElementById('image-upload');
+        const pdfUpload = document.getElementById('pdf-upload');
+        const filePreview = document.getElementById('file-preview');
+        const fileModal = document.getElementById('file-modal');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.querySelector('.modal-close');
+        
+        // عناصر الملخصات
+        const summarySubject = document.getElementById('summary-subject');
+        const summaryGrade = document.getElementById('summary-grade');
+        const addSummaryBtn = document.getElementById('add-summary-btn');
+        const summaryTableBody = document.getElementById('summary-tbody');
+        const summaryChartCanvas = document.getElementById('summary-chart');
+        
+        // عناصر الاختبارات
+        const quizBuilder = document.getElementById('quiz-builder');
+        const quizName = document.getElementById('quiz-name');
+        const quizQuestionsContainer = document.getElementById('quiz-questions-container');
+        const addQuestionBtn = document.getElementById('add-question-btn');
+        const saveQuizBtn = document.getElementById('save-quiz-btn');
+        const quizListContainer = document.getElementById('quiz-list-container');
+        const quizGrid = document.getElementById('quiz-grid');
+        const quizTaking = document.getElementById('quiz-taking');
+        const quizResults = document.getElementById('quiz-results');
+
+        // تهيئة التطبيق
+        function init() {
+            // تطبيق وضع الليل المحفوظ
+            if (isDarkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            
+            renderTodos();
+            renderCalendar();
+            renderVideos();
+            renderIdeas();
+            renderQuizzes();
+            renderSummaries();
+            updateSummaryChart();
+            addFirstQuestion();
+        }
+
+        // حفظ البيانات في التخزين المحلي
+        function saveData() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+            localStorage.setItem('videos', JSON.stringify(videos));
+            localStorage.setItem('ideas', JSON.stringify(ideas));
+            localStorage.setItem('quizzes', JSON.stringify(quizzes));
+            localStorage.setItem('summaries', JSON.stringify(summaries));
+        }
+
+        // تبديل وضع الليل
+        themeToggle.addEventListener('click', function() {
+            isDarkMode = !isDarkMode;
+            localStorage.setItem('darkMode', isDarkMode);
+            
+            if (isDarkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+            
+            // تحديث الرسم البياني عند تغيير الوضع
+            updateSummaryChart();
+        });
+
+        // عرض المهام
+        function renderTodos() {
+            todoList.innerHTML = '';
+            
+            if (todos.length === 0) {
+                todoList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>لا توجد مهام بعد. أضف مهمة جديدة!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = 'todo-item';
+                li.innerHTML = `
+                    <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''} data-index="${index}">
+                    <span class="todo-text ${todo.completed ? 'completed' : ''}">${todo.text}</span>
+                    <span class="todo-date">${todo.date}</span>
+                    <button class="todo-delete" data-index="${index}"><i class="fas fa-trash"></i></button>
+                `;
+                todoList.appendChild(li);
+            });
+            
+            // إضافة مستمعي الأحداث
+            document.querySelectorAll('.todo-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    todos[index].completed = this.checked;
+                    saveData();
+                    renderTodos();
+                });
+            });
+            
+            document.querySelectorAll('.todo-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    todos.splice(index, 1);
+                    saveData();
+                    renderTodos();
+                });
+            });
+        }
+
+        // إضافة مهمة جديدة
+        addTodoBtn.addEventListener('click', function() {
+            const text = todoInput.value.trim();
+            if (text) {
+                const today = new Date();
+                const date = today.toLocaleDateString('ar-SA');
+                todos.push({
+                    text: text,
+                    completed: false,
+                    date: date
+                });
+                saveData();
+                renderTodos();
+                todoInput.value = '';
+            }
+        });
+
+        todoInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTodoBtn.click();
+            }
+        });
+
+        // عرض التقويم
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // تحديث عنوان التقويم
+            const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            calendarTitle.textContent = `${monthNames[month]} ${year}`;
+            
+            // مسح شبكة التقويم
+            calendarGrid.innerHTML = '';
+            
+            // إضافة رؤوس الأيام
+            const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // الحصول على أول يوم في الشهر
+            const firstDay = new Date(year, month, 1).getDay();
+            
+            // الحصول على عدد الأيام في الشهر
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // الحصول على عدد الأيام في الشهر السابق
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            // إضافة أيام الشهر السابق
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = daysInPrevMonth - i;
+                calendarGrid.appendChild(day);
+            }
+            
+            // إضافة أيام الشهر الحالي
+            const today = new Date();
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+                
+                // تحديد اليوم الحالي
+                if (year === today.getFullYear() && month === today.getMonth() && i === today.getDate()) {
+                    day.classList.add('today');
+                }
+                
+                // التحقق من وجود مهام في هذا اليوم
+                const hasEvent = todos.some(todo => {
+                    const todoDate = new Date(todo.date);
+                    return todoDate.getFullYear() === year && todoDate.getMonth() === month && todoDate.getDate() === i;
+                });
+                
+                if (hasEvent) {
+                    day.classList.add('has-event');
+                }
+                
+                calendarGrid.appendChild(day);
+            }
+            
+            // إضافة أيام الشهر التالي
+            const totalCells = calendarGrid.children.length - 7; // طرح رؤوس الأيام
+            const remainingCells = 42 - totalCells; // 6 أسطر × 7 أيام - رؤوس الأيام
+            for (let i = 1; i <= remainingCells; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = i;
+                calendarGrid.appendChild(day);
+            }
+        }
+
+        // التنقل بين الأشهر
+        prevMonthBtn.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        // عرض الفيديوهات
+        function renderVideos() {
+            videoList.innerHTML = '';
+            
+            if (videos.length === 0) {
+                videoList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-video"></i>
+                        <p>لا توجد فيديوهات للمشاهدة. أضف فيديو جديد!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            videos.forEach((video, index) => {
+                const li = document.createElement('li');
+                li.className = 'video-item';
+                li.innerHTML = `
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-channel">${video.channel}</div>
+                    </div>
+                    <button class="video-delete" data-index="${index}"><i class="fas fa-trash"></i></button>
+                `;
+                videoList.appendChild(li);
+            });
+            
+            // إضافة مستمعي الأحداث
+            document.querySelectorAll('.video-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    videos.splice(index, 1);
+                    saveData();
+                    renderVideos();
+                });
+            });
+        }
+
+        // إضافة فيديو جديد
+        addVideoBtn.addEventListener('click', function() {
+            const title = videoTitleInput.value.trim();
+            const channel = videoChannelInput.value.trim();
+            
+            if (title && channel) {
+                videos.push({
+                    title: title,
+                    channel: channel
+                });
+                saveData();
+                renderVideos();
+                videoTitleInput.value = '';
+                videoChannelInput.value = '';
+            }
+        });
+
+        // عرض الأفكار
+        function renderIdeas() {
+            ideasList.innerHTML = '';
+            
+            if (ideas.length === 0) {
+                ideasList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>لا توجد أفكار للتمرين. أضف فكرة جديدة!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            ideas.forEach((idea, index) => {
+                const li = document.createElement('li');
+                li.className = 'idea-item';
+                li.innerHTML = `
+                    <button class="idea-delete" data-index="${index}"><i class="fas fa-times"></i></button>
+                    <div class="idea-text">${idea.text}</div>
+                    <div class="idea-date">${idea.date}</div>
+                `;
+                ideasList.appendChild(li);
+            });
+            
+            // إضافة مستمعي الأحداث
+            document.querySelectorAll('.idea-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    ideas.splice(index, 1);
+                    saveData();
+                    renderIdeas();
+                });
+            });
+        }
+
+        // إضافة فكرة جديدة
+        addIdeaBtn.addEventListener('click', function() {
+            const text = ideaInput.value.trim();
+            if (text) {
+                const today = new Date();
+                const date = today.toLocaleDateString('ar-SA');
+                ideas.push({
+                    text: text,
+                    date: date
+                });
+                saveData();
+                renderIdeas();
+                ideaInput.value = '';
+            }
+        });
+
+        // معالجة رفع الملفات
+        imageUpload.addEventListener('change', function(e) {
+            handleFileUpload(e.target.files, 'image');
+        });
+
+        pdfUpload.addEventListener('change', function(e) {
+            handleFileUpload(e.target.files, 'pdf');
+        });
+
+        function handleFileUpload(files, type) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const fileData = {
+                        name: file.name,
+                        type: type,
+                        data: e.target.result,
+                        size: file.size
+                    };
+                    
+                    uploadedFiles.push(fileData);
+                    renderFilePreview();
+                };
+                
+                if (type === 'image') {
+                    reader.readAsDataURL(file);
+                } else if (type === 'pdf') {
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+
+        function renderFilePreview() {
+            filePreview.innerHTML = '';
+            
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-preview-item';
+                
+                if (file.type === 'image') {
+                    fileItem.innerHTML = `
+                        <img src="${file.data}" alt="${file.name}" class="file-preview-image">
+                        <button class="file-remove" data-index="${index}"><i class="fas fa-times"></i></button>
+                    `;
+                } else if (file.type === 'pdf') {
+                    fileItem.innerHTML = `
+                        <div class="file-preview-pdf">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF</span>
+                        </div>
+                        <button class="file-remove" data-index="${index}"><i class="fas fa-times"></i></button>
+                    `;
+                }
+                
+                filePreview.appendChild(fileItem);
+            });
+            
+            // إضافة مستمعي الأحداث لحذف الملفات
+            document.querySelectorAll('.file-remove').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    uploadedFiles.splice(index, 1);
+                    renderFilePreview();
+                });
+            });
+        }
+
+        // عرض الملخصات
+        function renderSummaries() {
+            summaryTableBody.innerHTML = '';
+            
+            if (summaries.length === 0) {
+                summaryTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <i class="fas fa-chart-bar"></i>
+                            <p>لا توجد ملخصات. أضف ملخصاً جديداً!</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            summaries.forEach((summary, index) => {
+                const tr = document.createElement('tr');
+                
+                let filesHtml = '';
+                if (summary.files && summary.files.length > 0) {
+                    filesHtml = '<div class="summary-files">';
+                    summary.files.forEach(file => {
+                        if (file.type === 'image') {
+                            filesHtml += `
+                                <div class="summary-file" data-index="${index}" data-file-index="${summary.files.indexOf(file)}">
+                                    <img src="${file.data}" alt="${file.name}">
+                                </div>
+                            `;
+                        } else if (file.type === 'pdf') {
+                            filesHtml += `
+                                <div class="summary-file pdf" data-index="${index}" data-file-index="${summary.files.indexOf(file)}">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                            `;
+                        }
+                    });
+                    filesHtml += '</div>';
+                }
+                
+                tr.innerHTML = `
+                    <td>${summary.subject}</td>
+                    <td>${summary.grade}%</td>
+                    <td>${filesHtml}</td>
+                    <td>
+                        <button class="summary-delete" data-index="${index}"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                summaryTableBody.appendChild(tr);
+            });
+            
+            // إضافة مستمعي الأحداث
+            document.querySelectorAll('.summary-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    summaries.splice(index, 1);
+                    saveData();
+                    renderSummaries();
+                    updateSummaryChart();
+                });
+            });
+            
+            // إضافة مستمعي الأحداث لعرض الملفات
+            document.querySelectorAll('.summary-file').forEach(file => {
+                file.addEventListener('click', function() {
+                    const summaryIndex = parseInt(this.getAttribute('data-index'));
+                    const fileIndex = parseInt(this.getAttribute('data-file-index'));
+                    const file = summaries[summaryIndex].files[fileIndex];
+                    
+                    showFileModal(file);
+                });
+            });
+        }
+
+        // إضافة ملخص جديد
+        addSummaryBtn.addEventListener('click', function() {
+            const subject = summarySubject.value.trim();
+            const grade = parseInt(summaryGrade.value);
+            
+            if (subject && !isNaN(grade) && grade >= 0 && grade <= 100) {
+                summaries.push({
+                    subject: subject,
+                    grade: grade,
+                    files: [...uploadedFiles]
+                });
+                saveData();
+                renderSummaries();
+                updateSummaryChart();
+                
+                // إعادة تعيين النموذج
+                summarySubject.value = '';
+                summaryGrade.value = '';
+                uploadedFiles = [];
+                renderFilePreview();
+            }
+        });
+
+        // عرض الملف في نافذة منبثقة
+        function showFileModal(file) {
+            modalBody.innerHTML = '';
+            
+            if (file.type === 'image') {
+                modalBody.innerHTML = `<img src="${file.data}" alt="${file.name}" class="modal-image">`;
+            } else if (file.type === 'pdf') {
+                modalBody.innerHTML = `<iframe src="${file.data}" class="modal-pdf"></iframe>`;
+            }
+            
+            fileModal.style.display = 'block';
+        }
+
+        // إغلاق النافذة المنبثقة
+        modalClose.addEventListener('click', function() {
+            fileModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === fileModal) {
+                fileModal.style.display = 'none';
+            }
+        });
+
+        // تحديث رسم بياني للملخصات
+        function updateSummaryChart() {
+            const ctx = summaryChartCanvas.getContext('2d');
+            
+            // تجميع البيانات حسب المادة
+            const subjects = {};
+            summaries.forEach(summary => {
+                if (!subjects[summary.subject]) {
+                    subjects[summary.subject] = [];
+                }
+                subjects[summary.subject].push(summary.grade);
+            });
+            
+            // حساب متوسط الدرجات لكل مادة
+            const labels = Object.keys(subjects);
+            const data = labels.map(subject => {
+                const grades = subjects[subject];
+                const sum = grades.reduce((a, b) => a + b, 0);
+                return sum / grades.length;
+            });
+            
+            // تدمير الرسم البياني القديم إذا كان موجوداً
+            if (window.summaryChart) {
+                window.summaryChart.destroy();
+            }
+            
+            // تحديد الألوان بناءً على وضع الليل
+            const backgroundColors = [
+                'rgba(92, 107, 192, 0.6)',
+                'rgba(255, 112, 67, 0.6)',
+                'rgba(102, 187, 106, 0.6)',
+                'rgba(255, 167, 38, 0.6)',
+                'rgba(239, 83, 80, 0.6)'
+            ];
+            
+            const borderColors = [
+                'rgba(92, 107, 192, 1)',
+                'rgba(255, 112, 67, 1)',
+                'rgba(102, 187, 106, 1)',
+                'rgba(255, 167, 38, 1)',
+                'rgba(239, 83, 80, 1)'
+            ];
+            
+            // إنشاء رسم بياني جديد
+            window.summaryChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'متوسط الدرجات',
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        borderColor: borderColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                },
+                                color: isDarkMode ? '#eceff1' : '#37474f'
+                            },
+                            grid: {
+                                color: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: isDarkMode ? '#eceff1' : '#37474f'
+                            },
+                            grid: {
+                                color: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false,
+                            labels: {
+                                color: isDarkMode ? '#eceff1' : '#37474f'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'متوسط الدرجات حسب المادة',
+                            font: {
+                                size: 16
+                            },
+                            color: isDarkMode ? '#eceff1' : '#37474f'
+                        }
+                    }
+                }
+            });
+        }
+
+        // تبويبات زاوية الطالب
+        cornerTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // إزالة الفئة النشطة من جميع التبويبات واللوحات
+                cornerTabs.forEach(t => t.classList.remove('active'));
+                cornerPanels.forEach(p => p.classList.remove('active'));
+                
+                // إضافة الفئة النشطة للتبويب واللوحة المحددة
+                this.classList.add('active');
+                document.getElementById(`${tabId}-panel`).classList.add('active');
+            });
+        });
+
+        // ========== نظام الاختبارات ==========
+
+        // إضافة السؤال الأول
+        function addFirstQuestion() {
+            if (quizQuestionsContainer.children.length === 0) {
+                addQuestion();
+            }
+        }
+
+        // إضافة سؤال جديد
+        function addQuestion() {
+            const questionCount = quizQuestionsContainer.children.length;
+            const questionItem = document.createElement('div');
+            questionItem.className = 'question-item';
+            questionItem.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">السؤال ${questionCount + 1}</div>
+                    <button class="remove-question"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">نص السؤال</label>
+                    <input type="text" class="form-input question-text" placeholder="اكتب السؤال هنا...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الخيارات</label>
+                    <div class="options-container">
+                        <div class="option-item">
+                            <button class="remove-option-btn"><i class="fas fa-times"></i></button>
+                            <input type="text" class="form-input option-input" placeholder="الخيار الأول">
+                        </div>
+                        <div class="option-item">
+                            <button class="remove-option-btn"><i class="fas fa-times"></i></button>
+                            <input type="text" class="form-input option-input" placeholder="الخيار الثاني">
+                        </div>
+                    </div>
+                    <button class="add-option-btn"><i class="fas fa-plus"></i> إضافة خيار</button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الإجابة الصحيحة</label>
+                    <select class="form-select correct-answer">
+                        <option value="0">الخيار الأول</option>
+                        <option value="1">الخيار الثاني</option>
+                    </select>
+                </div>
+            `;
+            
+            quizQuestionsContainer.appendChild(questionItem);
+            
+            // إضافة مستمعي الأحداث
+            const removeQuestionBtn = questionItem.querySelector('.remove-question');
+            removeQuestionBtn.addEventListener('click', function() {
+                quizQuestionsContainer.removeChild(questionItem);
+                updateQuestionNumbers();
+            });
+            
+            const addOptionBtn = questionItem.querySelector('.add-option-btn');
+            addOptionBtn.addEventListener('click', function() {
+                addOption(questionItem);
+            });
+            
+            const removeOptionBtns = questionItem.querySelectorAll('.remove-option-btn');
+            removeOptionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    removeOption(this);
+                });
+            });
+        }
+
+        // إضافة خيار جديد للسؤال
+        function addOption(questionItem) {
+            const optionsContainer = questionItem.querySelector('.options-container');
+            const optionCount = optionsContainer.children.length;
+            const optionItem = document.createElement('div');
+            optionItem.className = 'option-item';
+            optionItem.innerHTML = `
+                <button class="remove-option-btn"><i class="fas fa-times"></i></button>
+                <input type="text" class="form-input option-input" placeholder="الخيار ${optionCount + 1}">
+            `;
+            
+            optionsContainer.appendChild(optionItem);
+            
+            // تحديث قائمة الإجابات الصحيحة
+            updateCorrectAnswerOptions(questionItem);
+            
+            // إضافة مستمع الحدث لحذف الخيار
+            optionItem.querySelector('.remove-option-btn').addEventListener('click', function() {
+                removeOption(this);
+            });
+        }
+
+        // حذف خيار من السؤال
+        function removeOption(btn) {
+            const optionItem = btn.parentElement;
+            const optionsContainer = optionItem.parentElement;
+            const questionItem = optionsContainer.parentElement;
+            
+            if (optionsContainer.children.length > 2) {
+                optionsContainer.removeChild(optionItem);
+                updateCorrectAnswerOptions(questionItem);
+            }
+        }
+
+        // تحديث قائمة الإجابات الصحيحة
+        function updateCorrectAnswerOptions(questionItem) {
+            const correctAnswerSelect = questionItem.querySelector('.correct-answer');
+            const optionInputs = questionItem.querySelectorAll('.option-input');
+            
+            correctAnswerSelect.innerHTML = '';
+            optionInputs.forEach((input, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = input.placeholder;
+                correctAnswerSelect.appendChild(option);
+            });
+        }
+
+        // تحديث أرقام الأسئلة
+        function updateQuestionNumbers() {
+            const questions = quizQuestionsContainer.querySelectorAll('.question-item');
+            questions.forEach((question, index) => {
+                const questionNumber = question.querySelector('.question-number');
+                questionNumber.textContent = `السؤال ${index + 1}`;
+            });
+        }
+
+        // إضافة مستمع حدث لإضافة سؤال جديد
+        addQuestionBtn.addEventListener('click', addQuestion);
+
+        // حفظ الاختبار
+        saveQuizBtn.addEventListener('click', function() {
+            const name = quizName.value.trim();
+            
+            if (!name) {
+                alert('يرجى إدخال اسم الاختبار');
+                return;
+            }
+            
+            const questions = [];
+            const questionItems = quizQuestionsContainer.querySelectorAll('.question-item');
+            
+            if (questionItems.length === 0) {
+                alert('يرجى إضافة سؤال واحد على الأقل');
+                return;
+            }
+            
+            let isValid = true;
+            
+            questionItems.forEach(questionItem => {
+                const questionText = questionItem.querySelector('.question-text').value.trim();
+                const optionInputs = questionItem.querySelectorAll('.option-input');
+                const correctAnswer = parseInt(questionItem.querySelector('.correct-answer').value);
+                
+                if (!questionText) {
+                    isValid = false;
+                    return;
+                }
+                
+                const options = [];
+                optionInputs.forEach(input => {
+                    if (input.value.trim()) {
+                        options.push(input.value.trim());
+                    }
+                });
+                
+                if (options.length < 2) {
+                    isValid = false;
+                    return;
+                }
+                
+                questions.push({
+                    question: questionText,
+                    options: options,
+                    correctAnswer: correctAnswer
+                });
+            });
+            
+            if (!isValid) {
+                alert('يرجى ملء جميع حقول الأسئلة والخيارات');
+                return;
+            }
+            
+            const quiz = {
+                id: Date.now(),
+                name: name,
+                questions: questions,
+                createdAt: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            quizzes.push(quiz);
+            saveData();
+            renderQuizzes();
+            
+            // إعادة تعيين النموذج
+            quizName.value = '';
+            quizQuestionsContainer.innerHTML = '';
+            addFirstQuestion();
+            
+            alert('تم حفظ الاختبار بنجاح');
+        });
+
+        // عرض الاختبارات المحفوظة
+        function renderQuizzes() {
+            quizGrid.innerHTML = '';
+            
+            if (quizzes.length === 0) {
+                quizGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-question-circle"></i>
+                        <p>لا توجد اختبارات محفوظة. أنشئ اختباراً جديداً!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            quizzes.forEach(quiz => {
+                const quizCard = document.createElement('div');
+                quizCard.className = 'quiz-card';
+                quizCard.innerHTML = `
+                    <div class="quiz-card-header">
+                        <div class="quiz-card-name">${quiz.name}</div>
+                        <div class="quiz-card-actions">
+                            <button class="quiz-card-btn delete" data-id="${quiz.id}"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="quiz-card-info">
+                        <div><i class="fas fa-question"></i> ${quiz.questions.length} سؤال</div>
+                        <div><i class="fas fa-calendar"></i> ${quiz.createdAt}</div>
+                    </div>
+                    <div class="quiz-card-footer">
+                        <button class="take-quiz-btn" data-id="${quiz.id}">ابدأ الاختبار</button>
+                    </div>
+                `;
+                
+                quizGrid.appendChild(quizCard);
+            });
+            
+            // إضافة مستمعي الأحداث
+            document.querySelectorAll('.take-quiz-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const quizId = parseInt(this.getAttribute('data-id'));
+                    startQuiz(quizId);
+                });
+            });
+            
+            document.querySelectorAll('.quiz-card-btn.delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const quizId = parseInt(this.getAttribute('data-id'));
+                    deleteQuiz(quizId);
+                });
+            });
+        }
+
+        // حذف اختبار
+        function deleteQuiz(quizId) {
+            if (confirm('هل أنت متأكد من حذف هذا الاختبار؟')) {
+                quizzes = quizzes.filter(quiz => quiz.id !== quizId);
+                saveData();
+                renderQuizzes();
+            }
+        }
+
+        // بدء الاختبار
+        function startQuiz(quizId) {
+            currentQuiz = quizzes.find(quiz => quiz.id === quizId);
+            currentQuizIndex = 0;
+            userAnswers = [];
+            
+            quizBuilder.style.display = 'none';
+            quizListContainer.style.display = 'none';
+            quizTaking.style.display = 'block';
+            quizResults.style.display = 'none';
+            
+            renderQuizQuestion();
+        }
+
+        // عرض سؤال الاختبار
+        function renderQuizQuestion() {
+            if (!currentQuiz || currentQuizIndex >= currentQuiz.questions.length) {
+                finishQuiz();
+                return;
+            }
+            
+            const question = currentQuiz.questions[currentQuizIndex];
+            
+            quizTaking.innerHTML = `
+                <div class="quiz-taking-header">
+                    <h2 class="quiz-taking-title">${currentQuiz.name}</h2>
+                    <div class="quiz-taking-info">السؤال ${currentQuizIndex + 1} من ${currentQuiz.questions.length}</div>
+                </div>
+                <div class="quiz-question">
+                    <div class="quiz-question-text">${question.question}</div>
+                    <div class="quiz-options">
+                        ${question.options.map((option, index) => `
+                            <div class="quiz-option">
+                                <input type="radio" name="quiz-answer" value="${index}" id="option-${index}">
+                                <label for="option-${index}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="quiz-actions-footer">
+                    <div class="quiz-progress">${currentQuizIndex + 1} / ${currentQuiz.questions.length}</div>
+                    <div>
+                        ${currentQuizIndex > 0 ? `<button class="quiz-nav-btn" id="prev-question-btn">السابق</button>` : ''}
+                        <button class="quiz-nav-btn submit-quiz-btn" id="next-question-btn">${currentQuizIndex === currentQuiz.questions.length - 1 ? 'إنهاء الاختبار' : 'التالي'}</button>
+                    </div>
+                </div>
+            `;
+            
+            // إضافة مستمعي الأحداث
+            const nextBtn = document.getElementById('next-question-btn');
+            nextBtn.addEventListener('click', nextQuestion);
+            
+            const prevBtn = document.getElementById('prev-question-btn');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', prevQuestion);
+            }
+            
+            // استعادة الإجابة المحفوظة إذا كانت موجودة
+            if (userAnswers[currentQuizIndex] !== undefined) {
+                const selectedOption = document.querySelector(`input[value="${userAnswers[currentQuizIndex]}"]`);
+                if (selectedOption) {
+                    selectedOption.checked = true;
+                }
+            }
+        }
+
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            const selectedOption = document.querySelector('input[name="quiz-answer"]:checked');
+            
+            if (!selectedOption) {
+                alert('يرجى اختيار إجابة');
+                return;
+            }
+            
+            userAnswers[currentQuizIndex] = parseInt(selectedOption.value);
+            currentQuizIndex++;
+            
+            renderQuizQuestion();
+        }
+
+        // العودة للسؤال السابق
+        function prevQuestion() {
+            if (currentQuizIndex > 0) {
+                currentQuizIndex--;
+                renderQuizQuestion();
+            }
+        }
+
+        // إنهاء الاختبار
+        function finishQuiz() {
+            let correctAnswers = 0;
+            
+            currentQuiz.questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctAnswer) {
+                    correctAnswers++;
+                }
+            });
+            
+            const score = Math.round((correctAnswers / currentQuiz.questions.length) * 100);
+            
+            quizTaking.style.display = 'none';
+            quizResults.style.display = 'block';
+            
+            let scoreClass = 'poor';
+            if (score >= 80) {
+                scoreClass = 'perfect';
+            } else if (score >= 60) {
+                scoreClass = 'good';
+            }
+            
+            quizResults.innerHTML = `
+                <div class="quiz-results-header">
+                    <h2 class="quiz-results-title">نتيجة الاختبار</h2>
+                    <div class="quiz-score ${scoreClass}">${score}%</div>
+                </div>
+                <div class="quiz-results-details">
+                    <div class="results-stat">
+                        <div class="results-stat-value">${correctAnswers}</div>
+                        <div class="results-stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="results-stat-value">${currentQuiz.questions.length - correctAnswers}</div>
+                        <div class="results-stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="results-stat-value">${currentQuiz.questions.length}</div>
+                        <div class="results-stat-label">إجمالي الأسئلة</div>
+                    </div>
+                </div>
+                <div class="quiz-results-actions">
+                    <button class="retry-quiz-btn" id="retry-quiz-btn">إعادة الاختبار</button>
+                    <button class="back-to-quizzes-btn" id="back-to-quizzes-btn">العودة للاختبارات</button>
+                </div>
+            `;
+            
+            // إضافة مستمعي الأحداث
+            document.getElementById('retry-quiz-btn').addEventListener('click', function() {
+                currentQuizIndex = 0;
+                userAnswers = [];
+                quizResults.style.display = 'none';
+                quizTaking.style.display = 'block';
+                renderQuizQuestion();
+            });
+            
+            document.getElementById('back-to-quizzes-btn').addEventListener('click', function() {
+                quizResults.style.display = 'none';
+                quizBuilder.style.display = 'block';
+                quizListContainer.style.display = 'block';
+            });
+        }
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        init();
+    </script>
+</body>
+</html>
